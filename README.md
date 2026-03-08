@@ -2,6 +2,8 @@
 
 To repozytorium zawiera zestaw zapytań SQL służących do analizy danych sprzedażowych i klientów. Poniżej znajduje się opis każdego zapytania oraz jego funkcjonalność.
 
+![Diagram zależności tabel](diagram.png)
+
 ---
 
 ## 1. Sprzedaż całkowita w poszczególnych sklepach
@@ -48,12 +50,12 @@ ORDER BY TOTAL_REVENUE DESC;
 ## 3. Sprzedaż według kategorii w kwietniu 2021
 
 ```sql
-SELECT
+SELECT 
     p.CATEGORY_NAME,
     SUM(s.SALES_GROSS_AMOUNT) AS total_sales
 FROM SALES s
 JOIN PRODUCT p ON s.PRODUCT_ID = p.PRODUCT_ID
-WHERE s.SALES_DATE >= '2021-04-01'
+WHERE s.SALES_DATE >= '2021-04-01' 
   AND s.SALES_DATE < '2021-05-01'
 GROUP BY p.CATEGORY_NAME
 ORDER BY total_sales DESC;
@@ -72,7 +74,7 @@ ORDER BY total_sales DESC;
 ```sql
 SELECT
     EXTRACT(YEAR FROM c.CLIENT_REGISTRATION_DATE) AS registration_year,
-    COUNT(DISTINCT CASE WHEN s.SALES_DATE BETWEEN '2020-01-01' AND '2020-12-31' THEN c.CLIENT_ID END)
+    COUNT(DISTINCT CASE WHEN s.SALES_DATE BETWEEN '2020-01-01' AND '2020-12-31' THEN c.CLIENT_ID END) 
         * 100.0 / COUNT(DISTINCT c.CLIENT_ID) AS active_client_share_percent
 FROM CLIENT c
 LEFT JOIN SALES s ON c.CLIENT_ID = s.CLIENT_ID
