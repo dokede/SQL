@@ -89,3 +89,31 @@ ORDER BY registration_year;
 - Używa `LEFT JOIN`, aby uwzględnić również klientów bez żadnej sprzedaży.
 - Wyniki pokazują, które roczniki klientów były najbardziej aktywne w analizowanym roku.
 
+
+## 5. Top 10 klientów według wartości zakupów wraz z ich statusem
+
+```sql
+SELECT
+    c.CLIENT_ID,
+    c.CLIENT_FIRST_NAME,
+    c.CLINET_LAST_NAME,
+    c.CLIENT_STATUS_CODE,
+    COUNT(s.SALES_ID)            AS NUMBER_OF_PURCHASES,
+    SUM(s.SALES_GROSS_AMOUNT)    AS TOTAL_SPENT,
+    AVG(s.SALES_GROSS_AMOUNT)    AS AVG_ORDER_VALUE
+FROM CLIENT c
+JOIN SALES s ON c.CLIENT_ID = s.CLIENCT_ID
+GROUP BY
+    c.CLIENT_ID,
+    c.CLIENT_FIRST_NAME,
+    c.CLINET_LAST_NAME,
+    c.CLIENT_STATUS_CODE
+ORDER BY TOTAL_SPENT DESC
+LIMIT 10;
+```
+
+**Opis:**
+- Dla każdego klienta oblicza:
+    - Liczbę dokonanych zakupów (NUMBER_OF_PURCHASES)
+    - Łączną wartość wszystkich zakupów (TOTAL_SPENT)
+    - Średnią wartość jednego zamówienia (AVG_ORDER_VALUE)
