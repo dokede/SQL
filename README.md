@@ -89,6 +89,7 @@ ORDER BY registration_year;
 - Używa `LEFT JOIN`, aby uwzględnić również klientów bez żadnej sprzedaży.
 - Wyniki pokazują, które roczniki klientów były najbardziej aktywne w analizowanym roku.
 
+---
 
 ## 5. Top 10 klientów według wartości zakupów wraz z ich statusem
 
